@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>معبر | أزياء من متاجر عالمية بالريال</title>
 <meta name="description" content="معبر متجر إلكتروني وسيط: تطلبين أزياء من متاجر عالمية بالريال، نستلم القطعة ونفحصها ثم نوصلها لك داخل السعودية.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +29,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:12px;min-height:68px;flex-wrap:wrap;padding-block:8px}
 .logo{font:800 28px Tajawal,sans-serif;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
-.logo i{width:36px;height:36px;border-radius:50% 50% 50% 8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
+.logo .lg{width:38px;height:36px;flex:none}
 .search{flex:1 1 240px;display:flex;background:var(--sup);border-radius:12px;padding:0 12px;align-items:center;gap:8px}
 .search input{border:0;background:none;height:44px;width:100%;font-size:16px;outline:none;padding:0}
 .ib{height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
@@ -59,7 +60,7 @@ main{padding-block:26px 60px}
 .bar h2{font-size:30px}
 .bar select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 18px}
-@media(max-width:600px){.hd{gap:8px}.search{order:9;flex-basis:100%}.ib{padding:0 9px;font-size:14px;gap:5px}.logo{flex:1 0 auto;font-size:24px}.logo i{width:30px;height:30px;font-size:17px}.pr small{display:block}}
+@media(max-width:600px){.hd{gap:8px}.search{order:9;flex-basis:100%}.ib{padding:0 9px;font-size:14px;gap:5px}.logo{flex:1 0 auto;font-size:24px}.logo .lg{width:32px;height:30px}.pr small{display:block}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p h3{font-size:15px}.pr{font-size:17px}.p .bd{padding:10px}}
 .p{background:var(--card);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
 .p:hover{transform:translateY(-2px)}
@@ -196,7 +197,7 @@ nav.cats button{font-size:16px;font-weight:600}
 <body>
 <header>
  <div class="w hd">
-  <a class="logo" href="#" id="home"><i>م</i>معبر</a>
+  <a class="logo" href="#" id="home" aria-label="معبر"><svg class="lg" viewBox="360 236 360 336" aria-hidden="true"><g fill="none" stroke="var(--acc)"><path stroke-width="16" d="M410 560 V380 A130 130 0 0 1 670 380 V560"/><path stroke-width="6" d="M434 560 V380 A106 106 0 0 1 646 380 V560"/><path stroke-width="8" d="M370 560H710"/></g><g fill="var(--ink)"><path transform="translate(0 462) scale(0.215 -0.215)" d="M2752.532668881506 458Q2757.532668881506 487 2741.532668881506 499.0Q2725.532668881506 511 2692.532668881506 511Q2688.532668881506 511 2687.032668881506 511.0Q2685.532668881506 511 2681.532668881506 511Q2654.532668881506 511 2637.532668881506 506Q2619.532668881506 504 2606.532668881506 490Q2599.532668881506 483 2592.532668881506 472.0Q2585.532668881506 461 2578.532668881506 446L2544.532668881506 370Q2515.532668881506 361 2485.532668881506 353.0Q2455.532668881506 345 2427.532668881506 335Q2388.532668881506 322 2360.532668881506 306.5Q2332.532668881506 291 2310.532668881506 258Q2293.532668881506 218 2281.532668881506 167.0Q2269.532668881506 116 2269.532668881506 60Q2270.532668881506 4 2277.032668881506 -46.0Q2283.532668881506 -96 2294.532668881506 -143Q2305.532668881506 -189 2315.032668881506 -237.5Q2324.532668881506 -286 2331.532668881506 -337Q2332.532668881506 -347 2342.032668881506 -347.0Q2351.532668881506 -347 2354.532668881506 -339Q2363.532668881506 -308 2367.532668881506 -276.5Q2371.532668881506 -245 2371.532668881506 -211Q2371.532668881506 -194 2370.532668881506 -176.5Q2369.532668881506 -159 2367.532668881506 -143L2327.532668881506 110Q2326.532668881506 113 2326.532668881506 116Q2326.532668881506 118 2326.532668881506 119.5Q2326.532668881506 121 2326.532668881506 122Q2326.532668881506 137 2335.532668881506 146Q2361.532668881506 169 2397.032668881506 184.0Q2432.532668881506 199 2472.532668881506 207Q2538.532668881506 221 2597.032668881506 251.5Q2655.532668881506 282 2693.532668881506 324Q2716.532668881506 350 2730.032668881506 383.5Q2743.532668881506 417 2752.532668881506 458Z"/></g></svg>معبر</a>
   <div class="search shop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ابحث عن قطعة أو متجر…" aria-label="بحث"></div>
   <button class="ib shop" id="storesBtn">المتاجر</button>
   <button class="ib shop" id="trackBtn">تتبع</button>
