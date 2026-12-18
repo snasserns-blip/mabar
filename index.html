@@ -364,8 +364,8 @@ function homeRows(){
  const all=typeof P==='function'?P():D.prods;if(!all.length)return'';
  const tiles=D.cats.filter(c=>c.id!=='men').map(c=>{const p=all.find(x=>x.c===c.id&&((x.imgs&&x.imgs[0])||x.img));if(!p)return'';return'<button class="tile" data-c="'+esc(c.id)+'"><span class="ti">'+(p?pic(p):'')+'</span><b>'+esc(c.name)+'</b></button>'}).join('');
  const row=(id,title)=>{const L=spread(all.filter(p=>p.c===id),8);return L.length<2?'':'<section class="row"><div class="bar"><h2>'+title+'</h2><button class="ib" data-c="'+id+'">عرض الكل</button></div><div class="grid">'+L.map(card).join('')+'</div></section>'};
- const EV=/evening|gown|sequin|satin|party|prom|cocktail|kaftan|caftan|embellish|velvet|beaded|corset|سهرة|سهره/i;
- const ev=spread(all.filter(p=>HOMEOK(p)&&EV.test(p.t)&&unit(p)>=500),12),ids=new Set(ev.map(p=>p.id));
+ const EV=/evening|gown|sequin|satin|party|prom|cocktail|kaftan|caftan|embellish|embroider|velvet|beaded|corset|column|fringe|couture|drape|tulle|organza|crepe|silk|lehenga|anarkali|سهرة|سهره/i;
+ const ev=spread(all.filter(p=>HOMEOK(p)&&EV.test(p.t)&&unit(p)>=800),12),ids=new Set(ev.map(p=>p.id));
  const dr=spread(all.filter(p=>HOMEOK(p)&&!ids.has(p.id)&&unit(p)>=300),12);
  const sec=(L,title)=>L.length<2?'':'<section class="row"><div class="bar"><h2>'+title+'</h2><button class="ib" data-c="dress">عرض الكل</button></div><div class="grid">'+L.map(card).join('')+'</div></section>';
  const INBAD=/bra\b|bralette|brief|lingerie|underwear|bodysuit|pant(y|ies)|thong|slip\b|robe\b|night|sleep|pajama|lounge|swim|bikini|scarf|shawl|stole|dupatta|hijab|sock|tights|belt|mask|kid|girl|baby|boy|men\b|sample|gift|bag|pouch|potli|batua|purse|clutch|jutti|juti|sandal|heel|earring|jewel|حجاب|شال|وشاح/i;
