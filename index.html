@@ -295,7 +295,7 @@ const DEMO=[
 ];
 const POLICY="سياسة الاستبدال والاسترجاع في معبر\n\n## فحص قبل الشحن\nكل قطعة توصل مستودع معبر نفحصها قبل ما نرسلها لك: المقاس، اللون، الخامة، وأي عيب. إذا القطعة ما عدّت الفحص نتواصل معك قبل الشحن، وتختارين: استبدال أو استرداد المبلغ كامل.\n\n## الاسترجاع والاستبدال بعد الاستلام\n- لك حق الاسترجاع أو الاستبدال خلال 7 أيام من استلام الطلب.\n- لازم تكون القطعة بحالتها الأصلية: غير ملبوسة وغير مغسولة، ومعها البطاقات والتغليف.\n- إذا وصلتك قطعة فيها عيب أو غير اللي طلبتيه، نتحمل كل تكاليف الشحن.\n- إذا كان السبب تغيير رأي أو مقاس، تتحملين رسوم التوصيل المحلي ورسوم الشحن الدولي إذا لزم نرجع القطعة للمتجر الأصلي.\n\n## قطع ما تُسترجع\n- الملابس الداخلية وملابس السباحة إذا انفتح تغليفها.\n- القطع المفصّلة أو المعدّلة حسب طلبك.\n\n## استرداد المبلغ\nنرجع المبلغ بنفس طريقة الدفع خلال 14 يوم من استلامنا للقطعة المرتجعة.\n\n## طريقة الطلب\nتواصلي معنا برقم الطلب وصور القطعة، ونرتب لك الاستلام.";
 const seed=()=>({
- settings:{policy:POLICY,comm:10,fee:0,shipLocal:30,defShip:45,warehouse:'مستودع معبر للفحص - الرياض، الحي، الشارع، رقم المبنى',phone:'0583165856',rates:Object.assign({SAR:1},RAW.rates)},
+ settings:{policy:POLICY,comm:12,fee:0,shipLocal:30,defShip:45,warehouse:'مستودع معبر للفحص - الرياض، الحي، الشارع، رقم المبنى',phone:'0583165856',rates:Object.assign({SAR:1},RAW.rates)},
  stores:RAW.stores,cats:RAW.cats,
  prods:[],
  orders:[],cart:[]
@@ -303,7 +303,7 @@ const seed=()=>({
 let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||!D.stores)D=seed();
-if(!D.settings.policy)D.settings.policy=POLICY;
+if(!D.settings.policy)D.settings.policy=POLICY;if(!D.settings.c12){D.settings.comm=12;D.settings.c12=1}
 const ORDER=['dress','skirt','women','bride','bags','jewel','kids','sport','outlet','beauty','men'];
 if(!D.cats.some(c=>c.id==='skirt'))D.cats.splice(1,0,{id:'skirt',name:'تنانير'});
 D.cats.forEach(c=>{if(c.id==='dress'&&c.name==='فساتين ومناسبات')c.name='فساتين'});
