@@ -394,6 +394,7 @@ const scard=s=>'<button class="sc" data-store="'+esc(s.id)+'"><span class="av" s
 function spread(L,n){const by={};L.forEach(p=>(by[p.s]=by[p.s]||[]).push(p));const out=[];let go=true;while(out.length<n&&go){go=false;for(const s in by){if(by[s].length){out.push(by[s].shift());go=true;if(out.length>=n)break}}}return out}
 const HOMEDR=/\b(dress|dresses|gown|kaftan|caftan|abaya|jalabiya|saree|sari|lehenga|anarkali)\b|فستان|فساتين|قفطان|جلابي|عباي/i,HOMEBAD=/bra\b|bralette|brief|lingerie|underwear|bodysuit|pant(y|ies)|thong|teddy|camisole|\bcami\b|slip|robe\b|night|sleep|pajama|pyjama|lounge|swim|bikini|beach|cover[ -]?up|scarf|shawl|stole|hijab|sock|tights|belt|\bset\b|co-?ord|top\b|shirt|trouser|pants|skirt|jumpsuit|kid|girl|baby|toddler|junior|sample|print on|canvas|poster|duo\b|trio\b|bundle|pack of|gift|حجاب|شال|وشاح|ملابس داخلية|لانجري|بيجام|نوم|طرح/i;
 const HOMEOK=p=>p.c==='dress'&&HOMEDR.test(p.t)&&!HOMEBAD.test(p.t);
+let ALLP=0,ALLL=0;
 function homeRows(){
  const all=typeof P==='function'?P():D.prods;if(!all.length)return'';
  const tiles=D.cats.filter(c=>c.id!=='men').map(c=>{const p=all.find(x=>x.c===c.id&&((x.imgs&&x.imgs[0])||x.img));if(!p)return'';return'<button class="tile" data-c="'+esc(c.id)+'"><span class="ti">'+(p?pic(p):'')+'</span><b>'+esc(c.name)+'</b></button>'}).join('');
@@ -417,7 +418,7 @@ function render(){
  $('#cats').innerHTML=[{id:'all',name:'الكل'},...D.cats].map(c=>'<button data-c="'+esc(c.id)+'" class="'+(cat===c.id&&view!=='store'?'on':'')+'">'+esc(c.name)+'</button>').join('');
  const n=D.stores.length;$('#nStores').textContent=n;$('#nStores2').textContent=n;
  $('#nCountries').textContent=new Set(D.stores.map(s=>s.country).filter(Boolean).flatMap(c=>c.split('/').map(x=>x.replace(/\(.*\)/,'').trim()))).size;
- $('#homeTop').hidden=view!=='home'||cat!=='all'||!!q;
+ $('#homeTop').hidden=view!=='home'||cat!=='all'||!!q||!!ALLP;
  $('#cc').textContent=D.cart.reduce((a,c)=>a+c.n,0);
  const V=$('#view');const k=q.toLowerCase();
  if(view==='policy'){
@@ -445,9 +446,9 @@ function render(){
  if(cf)L=L.filter(p=>ctOf(store(p.s)).includes(cf));
  if(so==='lo')L.sort((a,b)=>unit(a)-unit(b));else if(so==='hi')L.sort((a,b)=>unit(b)-unit(a));else if(so==='new')L=L.slice().reverse();
  const SL=D.stores.filter(s=>(cat==='all'||secOK(s,cat))&&(!k||s.name.toLowerCase().includes(k)));
- if(cat==='all'&&so==='new')L.sort((a,b)=>rank(a.c)-rank(b.c));if(cat==='all')L=L.filter(p=>p.c!=='men');if(cat==='all'&&!k)L=L.filter(HOMEOK);
+ if(cat==='all'&&so==='new')L.sort((a,b)=>rank(a.c)-rank(b.c));if(cat==='all')L=L.filter(p=>p.c!=='men');if(cat==='all'&&!k&&!ALLP)L=L.filter(HOMEOK);
  if(cat!=='all'&&typeof loadCat==='function')loadCat(cat);
- V.innerHTML=(cat==='all'&&!k?homeRows():'')+'<div class="bar"><h2>'+(cat==='all'?(k?'نتائج البحث':'كل الفساتين'):esc(catName(cat)))+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="cf" aria-label="الدولة"><option value="">كل الدول</option>'+Object.keys(CN).sort((a,b)=>CN[b]-CN[a]).map(c=>'<option value="'+esc(c)+'"'+(c===cf?' selected':'')+'>'+(typeof flagOf==='function'?flagOf(c)+' ':'')+esc(c)+'</option>').join('')+'</select><select id="sort" aria-label="ترتيب"><option value="new">الأحدث</option><option value="old"'+(so==='old'?' selected':'')+'>الأقدم</option><option value="hi"'+(so==='hi'?' selected':'')+'>السعر: من الأعلى</option><option value="lo"'+(so==='lo'?' selected':'')+'>السعر: من الأقل</option></select></div></div>'+
+ V.innerHTML=(cat==='all'&&!k&&!ALLP?homeRows():'')+'<div class="bar"><h2>'+(cat==='all'?(k?'نتائج البحث':ALLP?'كل القطع':'كل الفساتين'):esc(catName(cat)))+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="cf" aria-label="الدولة"><option value="">كل الدول</option>'+Object.keys(CN).sort((a,b)=>CN[b]-CN[a]).map(c=>'<option value="'+esc(c)+'"'+(c===cf?' selected':'')+'>'+(typeof flagOf==='function'?flagOf(c)+' ':'')+esc(c)+'</option>').join('')+'</select><select id="sort" aria-label="ترتيب"><option value="new">الأحدث</option><option value="old"'+(so==='old'?' selected':'')+'>الأقدم</option><option value="hi"'+(so==='hi'?' selected':'')+'>السعر: من الأعلى</option><option value="lo"'+(so==='lo'?' selected':'')+'>السعر: من الأقل</option></select></div></div>'+
  '<div class="grid">'+(L.map(card).join('')||'<div class="empty">ما فيه قطع هنا لسا.</div>')+'</div>'+
  (LIVE.length?'':'<p class="note" style="margin-top:14px">جاري تحميل القطع…</p>')+
  '<div class="bar" style="margin-top:34px"><h2>'+(cat==='all'?'متاجر تتسوقين منها':'متاجر '+esc(catName(cat)))+' <small style="font-size:16px;color:var(--mut)">('+SL.length+')</small></h2><button class="ib" data-go="stores">عرض الكل</button></div><div class="sg">'+SL.slice().sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,12).map(scard).join('')+'</div>';
@@ -559,11 +560,11 @@ function pvUpd(f){const pv=$('#pv');if(!pv)return;const price=+f.price.value;if(
  const st=D.stores.find(s=>s.name===f.sname.value);const p={price,cur:f.cur.value,s:st?.id};pv.innerHTML='سعر البيع للعميل: <b>'+fmt(unit(p))+'</b> (شامل الشحن الدولي) · ربحك: <b>'+fmt(profit(p))+'</b>'}
 
 /* ---------- events ---------- */
-const go=(v,extra)=>{view=v;if(extra!==undefined)curStore=extra;document.body.classList.remove('admin');$('#modeBtn').textContent='الإدارة';closeAll();render();scrollTo(0,0)};
+const go=(v,extra)=>{view=v;{const c=document.querySelector('#cf');if(c)c.value=''}if(extra!==undefined)curStore=extra;document.body.classList.remove('admin');$('#modeBtn').textContent='الإدارة';closeAll();render();scrollTo(0,0)};
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
- if(t.id==='home'){e.preventDefault();cat='all';q='';$('#q').value='';go('home');return}
- if(t.dataset.c){cat=t.dataset.c;go(view==='stores'&&cat!=='all'?'stores':'home')}
+ if(t.id==='home'){e.preventDefault();ALLP=0;cat='all';q='';$('#q').value='';go('home');return}
+ if(t.dataset.c){cat=t.dataset.c;ALLP=cat==='all'&&!!t.closest('#cats');if(ALLP&&typeof loadStore==="function"&&!ALLL){ALLL=1;Promise.all(D.stores.filter(s=>s.shown&&!LOADED[s.id]).sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,16).map(s=>loadStore(s.id))).then(()=>{if(view==='home'&&ALLP)render()})}go(view==='stores'&&cat!=='all'?'stores':'home')}
  else if(t.dataset.store){go('store',t.dataset.store)}
  else if(t.dataset.go){go(t.dataset.go)}
  else if(t.id==='storesBtn'||t.id==='seeStores'){go('stores')}
