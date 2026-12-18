@@ -439,12 +439,15 @@ function render(){
  }
  let L=P().filter(p=>(cat==='all'||p.c===cat||(store(p.s).secs||[]).includes(cat)&&p.c===cat));
  if(k)L=L.filter(p=>(p.t+' '+store(p.s).name).toLowerCase().includes(k));
- const so=V.querySelector('#sort')?.value||'new';
- if(so==='lo')L.sort((a,b)=>unit(a)-unit(b));else if(so==='hi')L.sort((a,b)=>unit(b)-unit(a));else L=L.slice().reverse();
+ const so=V.querySelector('#sort')?.value||'new',cf=V.querySelector('#cf')?.value||'';
+ const ctOf=s=>(s.country||'').split('/').map(x=>x.replace(/\(.*?\)/g,'').trim().replace('الولايات المتحدة','أمريكا').replace(/^بالي$/,'إندونيسيا')).filter(x=>x&&x!=='غير معلن');
+ const CN={};L.forEach(p=>ctOf(store(p.s)).forEach(c=>CN[c]=(CN[c]||0)+1));
+ if(cf)L=L.filter(p=>ctOf(store(p.s)).includes(cf));
+ if(so==='lo')L.sort((a,b)=>unit(a)-unit(b));else if(so==='hi')L.sort((a,b)=>unit(b)-unit(a));else if(so==='new')L=L.slice().reverse();
  const SL=D.stores.filter(s=>(cat==='all'||secOK(s,cat))&&(!k||s.name.toLowerCase().includes(k)));
  if(cat==='all'&&so==='new')L.sort((a,b)=>rank(a.c)-rank(b.c));if(cat==='all')L=L.filter(p=>p.c!=='men');if(cat==='all'&&!k)L=L.filter(HOMEOK);
  if(cat!=='all'&&typeof loadCat==='function')loadCat(cat);
- V.innerHTML=(cat==='all'&&!k?homeRows():'')+'<div class="bar"><h2>'+(cat==='all'?(k?'نتائج البحث':'كل الفساتين'):esc(catName(cat)))+'</h2><select id="sort" aria-label="ترتيب"><option value="new">الأحدث</option><option value="lo"'+(so==='lo'?' selected':'')+'>السعر: من الأقل</option><option value="hi"'+(so==='hi'?' selected':'')+'>السعر: من الأعلى</option></select></div>'+
+ V.innerHTML=(cat==='all'&&!k?homeRows():'')+'<div class="bar"><h2>'+(cat==='all'?(k?'نتائج البحث':'كل الفساتين'):esc(catName(cat)))+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="cf" aria-label="الدولة"><option value="">كل الدول</option>'+Object.keys(CN).sort((a,b)=>CN[b]-CN[a]).map(c=>'<option value="'+esc(c)+'"'+(c===cf?' selected':'')+'>'+(typeof flagOf==='function'?flagOf(c)+' ':'')+esc(c)+'</option>').join('')+'</select><select id="sort" aria-label="ترتيب"><option value="new">الأحدث</option><option value="old"'+(so==='old'?' selected':'')+'>الأقدم</option><option value="hi"'+(so==='hi'?' selected':'')+'>السعر: من الأعلى</option><option value="lo"'+(so==='lo'?' selected':'')+'>السعر: من الأقل</option></select></div></div>'+
  '<div class="grid">'+(L.map(card).join('')||'<div class="empty">ما فيه قطع هنا لسا.</div>')+'</div>'+
  (LIVE.length?'':'<p class="note" style="margin-top:14px">جاري تحميل القطع…</p>')+
  '<div class="bar" style="margin-top:34px"><h2>'+(cat==='all'?'متاجر تتسوقين منها':'متاجر '+esc(catName(cat)))+' <small style="font-size:16px;color:var(--mut)">('+SL.length+')</small></h2><button class="ib" data-go="stores">عرض الكل</button></div><div class="sg">'+SL.slice().sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,12).map(scard).join('')+'</div>';
@@ -591,7 +594,7 @@ $('#ov').addEventListener('click',closeAll);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim();if(view==='store')view='home';render()});
 document.addEventListener('change',e=>{
- if(e.target.id==='sort'||e.target.id==='sf2')render();
+ if(e.target.id==='sort'||e.target.id==='cf'||e.target.id==='sf2')render();
  if(e.target.dataset.ship){const s=store(e.target.dataset.ship);s.ship=+e.target.value||0;save();toast('انحفظ الشحن لـ '+s.name)}
 });
 document.addEventListener('input',e=>{
