@@ -409,7 +409,7 @@ function homeRows(){
  const own=p=>{const c=store(p.s).country||'';return c.includes('الهند')||c.includes('فيتنام')};
  const csec=(L,t)=>L.length<2?'':'<section class="row"><div class="bar"><h2>'+t+'</h2></div><div class="grid">'+L.map(card).join('')+'</div></section>';
  const ev2=ev.filter(p=>!own(p)),ids2=new Set(ev2.map(p=>p.id));
- return sec(dr.filter(p=>!own(p)&&!ids2.has(p.id)),'فساتين مختارة')+sec(ev2,'قطع سهرة مميزة')+csec(ind,'تشكيلة هندية مميزة')+csec(vn,'تشكيلة فيتنامية مميزة');
+ return csec(ind,'تشكيلة هندية مميزة')+csec(vn,'تشكيلة فيتنامية مميزة')+sec(dr.filter(p=>!own(p)&&!ids2.has(p.id)),'فساتين مختارة')+sec(ev2,'قطع سهرة مميزة');
 }
 let CATL={};
 function loadCat(c){if(CATL[c]||typeof loadStore!=='function')return;CATL[c]=1;const S2=D.stores.filter(s=>secOK(s,c)&&s.shown&&!LOADED[s.id]).sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,12);if(!S2.length)return;Promise.all(S2.map(s=>loadStore(s.id))).then(()=>{if(view==='home'&&cat===c)render()})}
