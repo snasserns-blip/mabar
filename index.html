@@ -563,7 +563,7 @@ const go=(v,extra)=>{view=v;if(extra!==undefined)curStore=extra;document.body.cl
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
  if(t.id==='home'){e.preventDefault();cat='all';q='';$('#q').value='';go('home');return}
- if(t.dataset.c){cat=t.dataset.c;go(view==='stores'?'stores':'home')}
+ if(t.dataset.c){cat=t.dataset.c;go(view==='stores'&&cat!=='all'?'stores':'home')}
  else if(t.dataset.store){go('store',t.dataset.store)}
  else if(t.dataset.go){go(t.dataset.go)}
  else if(t.id==='storesBtn'||t.id==='seeStores'){go('stores')}
