@@ -449,6 +449,7 @@ function render(){
  const CN={};L.forEach(p=>ctOf(store(p.s)).forEach(c=>CN[c]=(CN[c]||0)+1));
  if(cf)L=L.filter(p=>ctOf(store(p.s)).includes(cf));
  if(so==='lo')L.sort((a,b)=>unit(a)-unit(b));else if(so==='hi')L.sort((a,b)=>unit(b)-unit(a));else if(so==='new')L=L.slice().reverse();
+ if(cat!=='all'&&so==='new'&&!k)L=spread(L,L.length);  // mix stores in category pages (Sara 12-19)
  const SL=D.stores.filter(s=>(cat==='all'||secOK(s,cat))&&(!k||s.name.toLowerCase().includes(k)));
  if(cat==='all'&&so==='new')L.sort((a,b)=>rank(a.c)-rank(b.c));if(cat==='all')L=L.filter(p=>p.c!=='men');if(cat==='all'&&!k&&!ALLP)L=L.filter(HOMEOK);
  if(cat!=='all'&&typeof loadCat==='function')loadCat(cat);
