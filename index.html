@@ -640,5 +640,5 @@ render();
 /*seo*/const DL=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}let m;if(m=h.match(/^k=(s\d+)\.(\w+)$/)){loadStore(m[1]).then(()=>{const p=LIVE.find(x=>x.s===m[1]&&x.k===m[2]);if(p)prodView(p.id);else go('store',m[1])})}else if(m=h.match(/^c=(\w+)$/)){cat=m[1];go('home')}else if(m=h.match(/^b=(s\d+)$/)){go('store',m[1])}else if(h==='policy'){go('policy')}};DL();addEventListener('hashchange',DL);/*/seo*/
 }
 </script>
-</body>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bca0fe2563864080a694fc8d664a2377"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
